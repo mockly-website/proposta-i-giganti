@@ -105,7 +105,7 @@
     gl.uniform3f(U.C, ...[1, 3, 5].map(i => parseInt(colore.substr(i, 2), 16) / 255));
     gl.uniform4fv(U.G, new Float32Array(gocce));
     disegna(0); tela.style.display = 'block';
-    const inizio = performance.now(), durata = 1250;
+    const inizio = performance.now(), durata = 600;
     (function passo(ora) {
       const t = Math.min(1, Math.max(0, (ora - inizio) / durata));
       disegna(t);
@@ -122,6 +122,7 @@
     if (inCorso) { coda = nome; return; }
     const arrivo = () => {
       if (menu.open) menu.close();
+      corpo.classList.add('scelto');
       mostra(nome, true);
       scrollTo(0, scelta.getBoundingClientRect().top + scrollY);
       $('#' + nome + ' h2').focus({ preventScroll: true });
@@ -172,6 +173,7 @@
   new IntersectionObserver(([e]) => corpo.classList.toggle('sulla-torta', e.isIntersecting), { rootMargin: '-35% 0px 0px' }).observe(ap);
 
   const h = location.hash.slice(1);
+  corpo.classList.toggle('scelto', !!COLORI[h]);
   mostra(COLORI[h] ? h : 'torte');
   addEventListener('load', async () => {
     if (COLORI[h]) scrollTo(0, scelta.getBoundingClientRect().top + scrollY);

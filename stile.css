@@ -6,7 +6,7 @@
 [data-glassa=mignon]{--glassa:#c02454;--su:#fff;--pieno:#fbf7dd;--su-pieno:#6b0f2c}
 [data-glassa=matrimoni]{--glassa:#f4f1f0;--su:#243b10;--pieno:#243b10;--su-pieno:#fff}
 [data-glassa=panettoni]{--glassa:#3d1c12;--su:#fbf0e4;--pieno:#fbf7dd;--su-pieno:#3d1c12}
-:root{--b:2.2rem;--cioccolato-bianco:#fbf7dd;--alto:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--lato:clamp(1rem,4vw,3rem)}
+:root{--b:2.2rem;--nomi:clamp(4.25rem,9vw,6.5rem);--cioccolato-bianco:#fbf7dd;--alto:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--lato:clamp(1rem,4vw,3rem)}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -26,7 +26,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .bozza{min-height:var(--b);background:#182105;color:#fff;font-size:.875rem;line-height:1.35;padding:.5rem 1rem;position:relative;z-index:45}
 
 .bottone{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.6rem;border-radius:99px;border:2px solid currentColor;background:none;color:inherit;font:600 1.125rem/1.1 "Sofia Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
-.bottone:active,.gusti a:active{transform:scale(.96)}
+.bottone:active{transform:scale(.96)}
 .pieno{background:var(--pieno);color:var(--su-pieno);border-color:var(--pieno)}
 
 .testata{position:sticky;top:0;z-index:40;height:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 var(--lato)}
@@ -39,28 +39,24 @@ a,button{-webkit-tap-highlight-color:transparent}
 .sulla-torta .medaglietta{opacity:0;visibility:hidden}
 
 /* Apertura */
-.apertura{position:relative;height:calc(100svh - var(--b));min-height:34rem;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.apertura{position:relative;height:calc(100svh - var(--b) - var(--nomi));min-height:26rem;overflow:hidden}
 .torta,.torta img,.lucido{position:absolute;inset:0;width:100%;height:100%}
 .torta{--punto:62% 22%}
 .torta img{object-fit:cover;object-position:var(--punto)}
 .lucido{overflow:hidden;-webkit-mask:url(foto/maschera-glassa.webp) var(--punto)/cover no-repeat;mask:url(foto/maschera-glassa.webp) var(--punto)/cover no-repeat;mix-blend-mode:screen;pointer-events:none}
 .lucido i{position:absolute;left:0;top:0;width:44rem;height:20rem;margin:-10rem 0 0 -22rem;border-radius:50%;background:radial-gradient(closest-side,#fdffd6cc,#e6ee8a55 45%,#0000);opacity:0;will-change:transform,opacity}
-.invito{position:relative;padding:0 var(--lato) clamp(1.5rem,4svh,3rem);width:100%}
 .nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.apertura .gusti a{box-shadow:0 0 0 2px var(--cioccolato-bianco),0 4px 14px #0004}
 
-.gusti{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
-.gusti a{display:inline-flex;align-items:center;min-height:3.25rem;padding:.4rem 1.5rem;border-radius:99px;text-decoration:none;font-weight:600;font-size:1.1875rem;transition:transform .2s}
-.gusti [data-vai=torte]{background:#8f9a35;color:#182105}
-.gusti [data-vai=mignon]{background:#c02454;color:#fff}
-.gusti [data-vai=matrimoni]{background:#f4f1f0;color:#243b10}
-.gusti [data-vai=panettoni]{background:#3d1c12;color:#fbf0e4}
-.scelta .gusti a{box-shadow:0 0 0 2px color-mix(in srgb,var(--su) 30%,transparent)}
-.scelta .gusti a[aria-current]{background:none;color:var(--su);box-shadow:0 0 0 2px var(--su)}
-@media(hover:hover){.gusti a:hover,.bottone:hover{transform:translateY(-2px)}}
+/* I nomi: testo grande su una riga, subito sotto la torta */
+.gusti{display:flex;justify-content:center;gap:clamp(.7rem,3.4vw,3rem)}
+.gusti a{display:flex;align-items:center;min-height:var(--nomi);text-decoration:none;font:500 clamp(1.5rem,8.2vw,4rem)/1 var(--alto);text-underline-offset:.16em;text-decoration-thickness:.07em}
+.scelto .gusti a[aria-current]{text-decoration-line:underline}
+@media(hover:hover){.gusti a:hover{text-decoration-line:underline}.bottone:hover{transform:translateY(-2px)}}
 
 /* Dolci */
-.scelta{padding:7.5rem 0 clamp(3rem,8vw,6rem);min-height:100svh;display:flex;flex-direction:column}
+/* Dopo la prima colata i nomi scendono sotto la testata: succede mentre la glassa copre tutto */
+.scelta{padding:0 0 clamp(3rem,8vw,6rem);min-height:100svh;display:flex;flex-direction:column}
+.scelto .scelta{padding-top:6.5rem}
 .scelta>.gusti{padding:0 var(--lato)}
 .dolci{margin-top:clamp(1.75rem,4vw,3rem)}
 .dolci+.dolci{margin-top:5rem}
