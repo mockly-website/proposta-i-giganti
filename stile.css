@@ -1,0 +1,107 @@
+@font-face{font-family:"Sofia Sans";src:url(fonts/SofiaSans.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(fonts/SofiaSansExtraCondensed.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+
+/* Un solo colore alla volta per tutta la pagina: la glassa scelta */
+:root,[data-glassa=torte]{--glassa:#8f9a35;--su:#182105;--pieno:#182105;--su-pieno:#fbf7dd}
+[data-glassa=mignon]{--glassa:#c02454;--su:#fff;--pieno:#fbf7dd;--su-pieno:#6b0f2c}
+[data-glassa=matrimoni]{--glassa:#f4f1f0;--su:#243b10;--pieno:#243b10;--su-pieno:#fff}
+[data-glassa=panettoni]{--glassa:#3d1c12;--su:#fbf0e4;--pieno:#fbf7dd;--su-pieno:#3d1c12}
+:root{--b:2.2rem;--cioccolato-bianco:#fbf7dd;--alto:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--lato:clamp(1rem,4vw,3rem)}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--glassa);color:var(--su);font:400 1.1875rem/1.5 "Sofia Sans",system-ui,sans-serif;text-align:center;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+h1,h2{font-family:var(--alto);font-weight:500;line-height:.86;letter-spacing:-.01em;text-wrap:balance}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h2:focus{outline:none}
+.apertura :focus-visible,.testata :focus-visible{outline-color:#182105;box-shadow:0 0 0 4px var(--cioccolato-bianco)}
+::selection{background:var(--pieno);color:var(--su-pieno)}
+a,button{-webkit-tap-highlight-color:transparent}
+.salta{position:absolute;left:1rem;top:-5rem;z-index:60;background:var(--cioccolato-bianco);color:#182105;padding:.75rem 1.25rem;border-radius:99px}
+.salta:focus{top:1rem}
+.bozza{min-height:var(--b);background:#182105;color:#fff;font-size:.875rem;line-height:1.35;padding:.5rem 1rem;position:relative;z-index:45}
+
+.bottone{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.6rem;border-radius:99px;border:2px solid currentColor;background:none;color:inherit;font:600 1.125rem/1.1 "Sofia Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.bottone:active,.gusti a:active{transform:scale(.96)}
+.pieno{background:var(--pieno);color:var(--su-pieno);border-color:var(--pieno)}
+
+.testata{position:sticky;top:0;z-index:40;height:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 var(--lato)}
+.medaglietta{margin-top:1rem;display:grid;place-items:center;width:8.5rem;height:5rem;border-radius:50%;background:var(--cioccolato-bianco);box-shadow:inset 0 -3px 5px #c9bf8a99,inset 0 2px 2px #fff,0 3px 8px #0003;color:#182105}
+.medaglietta img{width:5.6rem}
+.apri{margin-top:1.4rem;background:var(--cioccolato-bianco);color:#182105;border-color:var(--cioccolato-bianco);box-shadow:0 3px 8px #0003}
+
+/* In apertura il nome è già sulla torta: la medaglietta in alto arriva dopo */
+.medaglietta{transition:opacity .3s,visibility .3s}
+.sulla-torta .medaglietta{opacity:0;visibility:hidden}
+
+/* Apertura */
+.apertura{position:relative;height:calc(100svh - var(--b));min-height:34rem;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.torta,.torta img,.lucido{position:absolute;inset:0;width:100%;height:100%}
+.torta{--punto:62% 22%}
+.torta img{object-fit:cover;object-position:var(--punto)}
+.lucido{overflow:hidden;-webkit-mask:url(foto/maschera-glassa.webp) var(--punto)/cover no-repeat;mask:url(foto/maschera-glassa.webp) var(--punto)/cover no-repeat;mix-blend-mode:screen;pointer-events:none}
+.lucido i{position:absolute;left:0;top:0;width:44rem;height:20rem;margin:-10rem 0 0 -22rem;border-radius:50%;background:radial-gradient(closest-side,#fdffd6cc,#e6ee8a55 45%,#0000);opacity:0;will-change:transform,opacity}
+.invito{position:relative;padding:0 var(--lato) clamp(1.5rem,4svh,3rem);width:100%}
+.nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.apertura .gusti a{box-shadow:0 0 0 2px var(--cioccolato-bianco),0 4px 14px #0004}
+
+.gusti{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.gusti a{display:inline-flex;align-items:center;min-height:3.25rem;padding:.4rem 1.5rem;border-radius:99px;text-decoration:none;font-weight:600;font-size:1.1875rem;transition:transform .2s}
+.gusti [data-vai=torte]{background:#8f9a35;color:#182105}
+.gusti [data-vai=mignon]{background:#c02454;color:#fff}
+.gusti [data-vai=matrimoni]{background:#f4f1f0;color:#243b10}
+.gusti [data-vai=panettoni]{background:#3d1c12;color:#fbf0e4}
+.scelta .gusti a{box-shadow:0 0 0 2px color-mix(in srgb,var(--su) 30%,transparent)}
+.scelta .gusti a[aria-current]{background:none;color:var(--su);box-shadow:0 0 0 2px var(--su)}
+@media(hover:hover){.gusti a:hover,.bottone:hover{transform:translateY(-2px)}}
+
+/* Dolci */
+.scelta{padding:7.5rem 0 clamp(3rem,8vw,6rem);min-height:100svh;display:flex;flex-direction:column}
+.scelta>.gusti{padding:0 var(--lato)}
+.dolci{margin-top:clamp(1.75rem,4vw,3rem)}
+.dolci+.dolci{margin-top:5rem}
+.js .dolci{display:none}
+.js .dolci.attivo{display:block;margin-top:clamp(1.75rem,4vw,3rem)}
+.dolci h2{font-size:clamp(6rem,15vw,12.5rem)}
+.dolci p{max-width:34rem;margin:clamp(1.5rem,3vw,2.5rem) auto 0;padding:0 var(--lato);font-size:1.3125rem;line-height:1.4;text-wrap:balance}
+.fila{display:flex;gap:clamp(.75rem,1.6vw,1.5rem);overflow-x:auto;margin-top:clamp(1.75rem,3.5vw,2.75rem);padding:0 var(--lato);scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.fila::-webkit-scrollbar{display:none}
+.fila::before,.fila::after{content:"";flex:1 0 0}
+.fila:focus-visible{outline-offset:-6px}
+.fila li{flex:none;scroll-snap-align:center}
+.fila img{height:min(68svh,44rem);width:auto;max-width:86vw;object-fit:cover;border-radius:1.75rem;background:color-mix(in srgb,var(--su) 12%,transparent)}
+@media(hover:hover){.fila{cursor:grab}.fila:active{cursor:grabbing}}
+.elenco{font:500 clamp(2.75rem,8vw,6.5rem)/1.02 var(--alto);padding:0 var(--lato);margin-top:clamp(2rem,5vw,3.5rem);text-wrap:balance}
+.ordina{margin-top:clamp(1.75rem,4vw,2.75rem);padding:0 var(--lato)}
+
+/* Dove */
+.dove{padding:0 var(--lato) clamp(3.5rem,8vw,6rem)}
+.dove>img{width:100%;max-width:69rem;margin:0 auto;border-radius:1.75rem;aspect-ratio:4/3;max-height:80svh;object-fit:cover}
+.dove h2{font-size:clamp(3.4rem,9vw,8rem);margin:clamp(2rem,5vw,3.5rem) 0 1.5rem}
+.orari{font-size:1.375rem;line-height:1.35;display:grid;gap:.9rem;justify-content:center}
+.orari dt{font-weight:400}.orari dd{font-weight:700;font-variant-numeric:tabular-nums}
+.dove p{margin-top:1.25rem}
+.azioni{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+footer{padding:0 var(--lato) 2.5rem;font-size:1rem}
+footer img{width:4.5rem;margin:0 auto 1.25rem;padding:.9rem 1rem;box-sizing:content-box;background:#fff;border-radius:1.75rem}
+
+/* Menu */
+.menu{border:0;margin:0;padding:1.4rem var(--lato) 2rem;width:100%;height:100dvh;max-width:none;max-height:none;background:var(--glassa);color:var(--su);text-align:center;overflow-y:auto}
+.menu[open]{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem}
+.menu::backdrop{background:none}
+.chiudi{align-self:flex-end;flex:none}
+.menu nav{display:grid;gap:clamp(.4rem,1.8svh,1rem)}
+.menu nav a{display:flex;align-items:center;justify-content:center;gap:.9rem;text-decoration:none;font:500 clamp(3.4rem,min(19vw,11.5svh),7.5rem)/.95 var(--alto)}
+.menu nav img{width:1.5em;height:.82em;object-fit:cover;border-radius:50%;transition:width .35s}
+@media(hover:hover){.menu nav a:hover img{width:2.1em}}
+
+#colata{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;display:none}
+.dolci.attivo.nuovo{animation:affiora .45s both}
+@keyframes affiora{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media(max-width:560px){:root{--b:3.4rem}}
+@media(max-height:480px){.apertura{min-height:20rem}.fila img{height:80svh}}
