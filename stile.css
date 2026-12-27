@@ -1,69 +1,63 @@
-@font-face{font-family:"Sofia Sans";src:url(fonts/SofiaSans.woff2) format("woff2");font-weight:1 1000;font-display:swap}
-@font-face{font-family:"Sofia Sans Extra Condensed";src:url(fonts/SofiaSansExtraCondensed.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/AlbertSans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
-/* Un solo colore alla volta per tutta la pagina: la glassa scelta */
-:root,[data-glassa=torte]{--glassa:#8f9a35;--su:#182105;--pieno:#182105;--su-pieno:#fbf7dd}
-[data-glassa=mignon]{--glassa:#c02454;--su:#fff;--pieno:#fbf7dd;--su-pieno:#6b0f2c}
-[data-glassa=matrimoni]{--glassa:#f4f1f0;--su:#243b10;--pieno:#243b10;--su-pieno:#fff}
-[data-glassa=panettoni]{--glassa:#3d1c12;--su:#fbf0e4;--pieno:#fbf7dd;--su-pieno:#3d1c12}
-:root{--b:2.2rem;--nomi:clamp(4.25rem,9vw,6.5rem);--cioccolato-bianco:#fbf7dd;--alto:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--lato:clamp(1rem,4vw,3rem)}
+:root{--su:#141414;--rosso:#b01116;--b:2.2rem;--nomi:clamp(4.25rem,8vw,6rem);--alto:"Albert Sans",system-ui,sans-serif;--lato:clamp(1rem,4vw,3rem)}
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--glassa);color:var(--su);font:400 1.1875rem/1.5 "Sofia Sans",system-ui,sans-serif;text-align:center;overflow-x:clip}
+html{scroll-padding-top:0;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--su);font:400 1.1875rem/1.5 "Albert Sans",system-ui,sans-serif;text-align:center;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 h1,h2,p,ul,dl,dd{margin:0;padding:0}
 ul{list-style:none}
 a{color:inherit}
-h1,h2{font-family:var(--alto);font-weight:500;line-height:.86;letter-spacing:-.01em;text-wrap:balance}
+h1,h2{font-family:var(--alto);font-weight:750;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 h2:focus{outline:none}
-.apertura :focus-visible,.testata :focus-visible{outline-color:#182105;box-shadow:0 0 0 4px var(--cioccolato-bianco)}
-::selection{background:var(--pieno);color:var(--su-pieno)}
+.apertura :focus-visible,.testata :focus-visible{outline-color:var(--su);box-shadow:0 0 0 4px #fff}
+::selection{background:var(--rosso);color:#fff}
 a,button{-webkit-tap-highlight-color:transparent}
-.salta{position:absolute;left:1rem;top:-5rem;z-index:60;background:var(--cioccolato-bianco);color:#182105;padding:.75rem 1.25rem;border-radius:99px}
+.salta{position:absolute;left:1rem;top:-5rem;z-index:60;background:#fff;color:var(--su);padding:.75rem 1.25rem;border-radius:99px}
 .salta:focus{top:1rem}
-.bozza{min-height:var(--b);background:#182105;color:#fff;font-size:.875rem;line-height:1.35;padding:.5rem 1rem;position:relative;z-index:45}
+.bozza{min-height:var(--b);background:#fff;color:#333;font-size:.875rem;line-height:1.35;padding:.5rem 1rem;position:relative;z-index:45}
 
-.bottone{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.6rem;border-radius:99px;border:2px solid currentColor;background:none;color:inherit;font:600 1.125rem/1.1 "Sofia Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.bottone{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.6rem;border-radius:99px;border:2px solid currentColor;background:none;color:inherit;font:600 1.125rem/1.1 "Albert Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
 .bottone:active{transform:scale(.96)}
-.pieno{background:var(--pieno);color:var(--su-pieno);border-color:var(--pieno)}
+.pieno{background:var(--rosso);color:#fff;border-color:var(--rosso)}
 
 .testata{position:sticky;top:0;z-index:40;height:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 var(--lato)}
-.medaglietta{margin-top:1rem;display:grid;place-items:center;width:8.5rem;height:5rem;border-radius:50%;background:var(--cioccolato-bianco);box-shadow:inset 0 -3px 5px #c9bf8a99,inset 0 2px 2px #fff,0 3px 8px #0003;color:#182105}
-.medaglietta img{width:5.6rem}
-.apri{margin-top:1.4rem;background:var(--cioccolato-bianco);color:#182105;border-color:var(--cioccolato-bianco);box-shadow:0 3px 8px #0003}
+.testata::before{content:"";position:absolute;inset:0 0 auto;height:5rem;background:#fff;opacity:0;transition:opacity .2s}
+.marchio{position:relative;margin-top:.95rem;visibility:hidden;opacity:0;transition:opacity .2s}
+.marchio img{height:3.1rem;width:auto}
+.oltre .testata::before,.oltre .marchio{opacity:1;visibility:visible}
+.apri{position:relative;margin-top:.85rem;background:#fff;color:var(--su);border-color:#fff}
+.oltre .apri{border-color:var(--su)}
 
-/* In apertura il nome è già sulla torta: la medaglietta in alto arriva dopo */
-.medaglietta{transition:opacity .3s,visibility .3s}
-.sulla-torta .medaglietta{opacity:0;visibility:hidden}
-
-/* Apertura */
-.apertura{position:relative;height:calc(100svh - var(--b) - var(--nomi));min-height:26rem;overflow:hidden}
-.torta,.torta img,.lucido{position:absolute;inset:0;width:100%;height:100%}
-.torta{--punto:62% 22%}
-.torta img{object-fit:cover;object-position:var(--punto)}
-.lucido{overflow:hidden;-webkit-mask:url(foto/maschera-glassa.webp) var(--punto)/cover no-repeat;mask:url(foto/maschera-glassa.webp) var(--punto)/cover no-repeat;mix-blend-mode:screen;pointer-events:none}
-.lucido i{position:absolute;left:0;top:0;width:44rem;height:20rem;margin:-10rem 0 0 -22rem;border-radius:50%;background:radial-gradient(closest-side,#fdffd6cc,#e6ee8a55 45%,#0000);opacity:0;will-change:transform,opacity}
+/* Apertura: il banco da percorrere */
+.apertura{position:relative;height:calc(100svh - var(--b) - var(--nomi));min-height:26rem}
+.banco{position:absolute;inset:0;overflow:hidden;background:#2a201a;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.banco:active{cursor:grabbing}
+.banco:focus-visible{outline-offset:-7px}
+.banco .foto{position:absolute;left:0;top:0;max-width:none;width:3200px;height:2400px;transform-origin:0 0;will-change:transform;pointer-events:none}
+.banco::after{content:"";position:absolute;inset:0 0 auto;height:62%;background:linear-gradient(#140b0699,#140b0673 60%,#140b0600);pointer-events:none}
+.banco .logo{position:absolute;z-index:1;left:50%;top:clamp(.9rem,2.4svh,1.6rem);height:min(40svh,25rem);width:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
 .nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* I nomi: testo grande su una riga, subito sotto la torta */
-.gusti{display:flex;justify-content:center;gap:clamp(.7rem,3.4vw,3rem)}
-.gusti a{display:flex;align-items:center;min-height:var(--nomi);text-decoration:none;font:500 clamp(1.5rem,8.2vw,4rem)/1 var(--alto);text-underline-offset:.16em;text-decoration-thickness:.07em}
+/* I nomi: testo grande su una riga, subito sotto il banco */
+.gusti{display:flex;justify-content:center;gap:clamp(.6rem,3.2vw,3.5rem)}
+.gusti a{display:flex;align-items:center;min-height:var(--nomi);text-decoration:none;font:700 clamp(.95rem,4.85vw,2.5rem)/1 var(--alto);letter-spacing:-.02em;text-underline-offset:.32em;text-decoration-thickness:.12em;text-decoration-color:var(--rosso)}
 .scelto .gusti a[aria-current]{text-decoration-line:underline}
 @media(hover:hover){.gusti a:hover{text-decoration-line:underline}.bottone:hover{transform:translateY(-2px)}}
 
 /* Dolci */
-/* Dopo la prima colata i nomi scendono sotto la testata: succede mentre la glassa copre tutto */
+/* Dopo la prima scelta i nomi scendono sotto la testata */
 .scelta{padding:0 0 clamp(3rem,8vw,6rem);min-height:100svh;display:flex;flex-direction:column}
-.scelto .scelta{padding-top:6.5rem}
+.scelto .scelta{padding-top:5rem}
 .scelta>.gusti{padding:0 var(--lato)}
 .dolci{margin-top:clamp(1.75rem,4vw,3rem)}
 .dolci+.dolci{margin-top:5rem}
 .js .dolci{display:none}
 .js .dolci.attivo{display:block;margin-top:clamp(1.75rem,4vw,3rem)}
-.dolci h2{font-size:clamp(6rem,15vw,12.5rem)}
-.dolci p{max-width:34rem;margin:clamp(1.5rem,3vw,2.5rem) auto 0;padding:0 var(--lato);font-size:1.3125rem;line-height:1.4;text-wrap:balance}
+.dolci h2{font-size:clamp(3.5rem,11vw,8.5rem)}
+.dolci p{max-width:34rem;margin:clamp(1rem,2vw,1.5rem) auto 0;padding:0 var(--lato);font-size:1.3125rem;line-height:1.4;text-wrap:balance}
 .fila{display:flex;gap:clamp(.75rem,1.6vw,1.5rem);overflow-x:auto;margin-top:clamp(1.75rem,3.5vw,2.75rem);padding:0 var(--lato);scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .fila::-webkit-scrollbar{display:none}
 .fila::before,.fila::after{content:"";flex:1 0 0}
@@ -71,33 +65,40 @@ a,button{-webkit-tap-highlight-color:transparent}
 .fila li{flex:none;scroll-snap-align:center}
 .fila img{height:min(68svh,44rem);width:auto;max-width:86vw;object-fit:cover;border-radius:1.75rem;background:color-mix(in srgb,var(--su) 12%,transparent)}
 @media(hover:hover){.fila{cursor:grab}.fila:active{cursor:grabbing}}
-.elenco{font:500 clamp(2.75rem,8vw,6.5rem)/1.02 var(--alto);padding:0 var(--lato);margin-top:clamp(2rem,5vw,3.5rem);text-wrap:balance}
+.elenco{font:700 clamp(1.7rem,5.4vw,4.25rem)/1.2 var(--alto);letter-spacing:-.03em;padding:0 var(--lato);margin-top:clamp(2rem,5vw,3.5rem);text-wrap:balance}
 .ordina{margin-top:clamp(1.75rem,4vw,2.75rem);padding:0 var(--lato)}
 
 /* Dove */
-.dove{padding:0 var(--lato) clamp(3.5rem,8vw,6rem)}
-.dove>img{width:100%;max-width:69rem;margin:0 auto;border-radius:1.75rem;aspect-ratio:4/3;max-height:80svh;object-fit:cover}
-.dove h2{font-size:clamp(3.4rem,9vw,8rem);margin:clamp(2rem,5vw,3.5rem) 0 1.5rem}
+.dove{scroll-margin-top:3.5rem;padding:clamp(2rem,4vw,3rem) var(--lato) clamp(3.5rem,8vw,6rem)}
+.dove h2{font-size:clamp(2.1rem,8vw,6rem);margin:0 0 1.75rem}
 .orari{font-size:1.375rem;line-height:1.35;display:grid;gap:.9rem;justify-content:center}
 .orari dt{font-weight:400}.orari dd{font-weight:700;font-variant-numeric:tabular-nums}
 .dove p{margin-top:1.25rem}
 .azioni{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
 footer{padding:0 var(--lato) 2.5rem;font-size:1rem}
-footer img{width:4.5rem;margin:0 auto 1.25rem;padding:.9rem 1rem;box-sizing:content-box;background:#fff;border-radius:1.75rem}
+footer img{width:auto;height:11rem;margin:0 auto 1.5rem}
 
 /* Menu */
-.menu{border:0;margin:0;padding:1.4rem var(--lato) 2rem;width:100%;height:100dvh;max-width:none;max-height:none;background:var(--glassa);color:var(--su);text-align:center;overflow-y:auto}
+.menu{border:0;margin:0;padding:1.4rem var(--lato) 2rem;width:100%;height:100dvh;max-width:none;max-height:none;background:#fff;color:var(--su);text-align:center;overflow-y:auto}
 .menu[open]{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem}
 .menu::backdrop{background:none}
 .chiudi{align-self:flex-end;flex:none}
 .menu nav{display:grid;gap:clamp(.4rem,1.8svh,1rem)}
-.menu nav a{display:flex;align-items:center;justify-content:center;gap:.9rem;text-decoration:none;font:500 clamp(3.4rem,min(19vw,11.5svh),7.5rem)/.95 var(--alto)}
-.menu nav img{width:1.5em;height:.82em;object-fit:cover;border-radius:50%;transition:width .35s}
+.menu nav a{display:flex;align-items:center;justify-content:center;gap:.9rem;text-decoration:none;font:750 clamp(2.3rem,min(12vw,9svh),5.25rem)/1.05 var(--alto);letter-spacing:-.035em}
+.menu nav img{width:1.5em;height:1em;object-fit:cover;border-radius:.25em;transition:width .35s}
 @media(hover:hover){.menu nav a:hover img{width:2.1em}}
 
-#colata{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;display:none}
-.dolci.attivo.nuovo{animation:affiora .45s both}
-@keyframes affiora{from{opacity:0}}
+/* il nastro di glassa: la pagina nuova si vede solo sopra il nastro (--filo) */
+#colata{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:none;view-transition-name:glassa}
+::view-transition-old(root),::view-transition-new(root),::view-transition-old(glassa),::view-transition-new(glassa){animation:none;mix-blend-mode:normal}
+::view-transition-old(glassa){display:none}
+::view-transition-new(root){clip-path:inset(0 0 calc(100% - var(--filo,0px)) 0)}
+::view-transition-group(root){animation:tieni 2s}
+@keyframes tieni{to{opacity:1}}
+/* dove la glassa non si puo' disegnare, i dolci scelti arrivano di lato */
+.scelta{overflow-x:clip}
+.dolci.nuovo{animation:arriva .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes arriva{from{transform:translateX(calc(var(--verso,1)*60vw))}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 @media(max-width:560px){:root{--b:3.4rem}}
 @media(max-height:480px){.apertura{min-height:20rem}.fila img{height:80svh}}
